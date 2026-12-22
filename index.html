@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>libraryJSR.com</title>
+
+<style>
+  html, body { margin: 0; padding: 0; background: #111; }
+  body { color: #000; font-family: Arial, Helvetica, sans-serif; }
+  a, a:visited { color: #5dff00; }
+  img { border: 0; }
+
+  /* The whole site: a box pinned to the top-left, half the screen wide, full height.
+     Matches the layout convention of redJSR.com and toonJSR.com. */
+  .page {
+    width: 50vw; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
+    background: #fff;
+    font-size: 1.25vw;
+    line-height: 1.3;
+  }
+
+  /* ---- Header: logo piece + five sliced buttons (widths are % of the 1773px original) ---- */
+  .head { flex: none; position: relative; z-index: 0; display: flex; align-items: flex-end; font-size: 0; line-height: 0; }
+  .head .headtop { position: absolute; z-index: -1; left: 28.9340%; top: 0; width: 71.0660%; height: auto; }
+  .head img { display: block; height: auto; flex: none; }
+  .head a { display: block; flex: none; line-height: 0; }
+  .head a img:hover { filter: brightness(0.85); }
+  .head a:active img { filter: brightness(0.7); }
+
+  /* ---- Sub-header row: search bar + magnifying glass + Go back link ---- */
+  .subbar {
+    flex: none;
+    display: flex; align-items: center; justify-content: flex-end;
+    gap: 0.45vw;
+    padding: 0.35vw 0.47vw 0 0;
+  }
+  .search {
+    display: flex; align-items: center; gap: 0.35vw;
+    margin: 0;
+  }
+  .search input {
+    box-sizing: border-box;
+    width: 8.15vw; height: 2.38vw;
+    padding: 0 0.3vw;
+    border: 0; border-radius: 0; outline: none;
+    background: linear-gradient(to bottom, #f6f6f6, #dbdbdb);
+    color: #333;
+    caret-color: #333;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.85vw; line-height: 1;
+    -webkit-appearance: none; appearance: none;
+  }
+  .search input::placeholder { color: #b9b9b9; opacity: 1; }
+  .search button {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0; margin: 0 0.7vw 0 0;
+    border: 0; background: none; cursor: pointer;
+    width: 2.3vw; height: 2.3vw;
+    flex: none;
+  }
+  .search button:hover { filter: brightness(0.88); }
+  .search button:active { filter: brightness(0.75); }
+  .search button svg { display: block; width: 100%; height: 100%; }
+  .back {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.54vw; line-height: 1;
+    white-space: nowrap;
+  }
+  .back a {
+    color: #5dff00;
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.1em;
+  }
+  .back a:hover { filter: brightness(0.85); }
+
+  /* ---- Main: welcome article (Menlo font) ---- */
+  .main {
+    flex: 1 1 0; min-height: 0;
+    padding: 1.55vw 4.2vw 2vw 0.95vw;
+    font-family: "Menlo", "DejaVu Sans Mono", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+    color: #000;
+  }
+  .main h1 {
+    margin: 0 0 0.35vw;
+    font-size: 2.8vw; font-weight: bold; line-height: 1.08;
+    color: #000;
+  }
+  .main p {
+    margin: 0 0 1.6vw;
+    font-size: 1.78vw; line-height: 1.18;
+    color: #000;
+  }
+  .articles {
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: 1.15vw;
+  }
+  .articles a {
+    font-family: "Menlo", "DejaVu Sans Mono", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+    font-size: 2.15vw; line-height: 1.15;
+    color: #5dff00;
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.08em;
+  }
+  .articles a:hover { filter: brightness(0.85); }
+  .articles a.hidden { display: none; }
+
+  /* ---- Footer ---- */
+  .footer { flex: none; padding: 0 0.5vw 0.36vw 0.35vw; }
+  .copy {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.72vw; line-height: 1.16;
+    color: #5dff00;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <img class="headtop" src="headertop.png" alt="">
+    <img src="headerlogo.png" alt="libraryJSR" style="width:28.9340%">
+    <a href="index.html" style="width:13.9312%"><img src="librarybtn.png" alt="library" style="width:100%"></a>
+    <img src="comicsbtn.png" alt="comics" style="width:16.8641%">
+    <a href="index.html" style="width:9.5883%"><img src="wikibtn.png" alt="wiki" style="width:100%"></a>
+    <img src="articlesbtn.png" alt="articles" style="width:16.2437%">
+    <a href="https://dorkinator19.github.io/redjsr/index.html" style="width:14.4388%"><img src="redjsrbtn.png" alt="redjsr" style="width:100%"></a>
+  </div>
+
+  <div class="subbar">
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <input type="text" id="searchInput" placeholder="Search" aria-label="Search">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="14.5" cy="14.5" r="9.5" fill="none" stroke="#5dff00" stroke-width="5.2"/>
+          <line x1="21.5" y1="21.5" x2="31.5" y2="31.5" stroke="#5dff00" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+    <div class="back"><a href="https://dorkinator19.github.io/redjsr/index.html">Go back to redJSR&gt;</a></div>
+  </div>
+
+  <div class="main">
+    <h1>Welcome to the wiki!</h1>
+    <p>Mostly, everything here is empty right now, feel free to view these two articles I already uploaded:</p>
+    <div class="articles" id="articlesList">
+      <a href="#" onclick="return false;">redJSR</a>
+      <a href="#" onclick="return false;">TIA0J</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="copy" id="copyright">&copy; 2023&ndash;2026 The redJSR Character System,<br>Inc. All rights reserved.</div>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById("copyright").innerHTML =
+    "&copy; 2023&ndash;" + new Date().getFullYear() + " The redJSR Character System,<br>Inc. All rights reserved.";
+
+  (function () {
+    var form = document.getElementById("searchForm");
+    var input = document.getElementById("searchInput");
+    var links = document.querySelectorAll("#articlesList a");
+    function filter() {
+      var q = input.value.trim().toLowerCase();
+      for (var i = 0; i < links.length; i++) {
+        var match = !q || links[i].textContent.toLowerCase().indexOf(q) !== -1;
+        links[i].classList.toggle("hidden", !match);
+      }
+    }
+    input.addEventListener("input", filter);
+    form.addEventListener("submit", function (e) { e.preventDefault(); filter(); });
+  })();
+</script>
+</body>
+</html>
