@@ -147,7 +147,7 @@
     <h1>Welcome to the wiki!</h1>
     <p>Mostly, everything here is empty right now, feel free to view these two articles I already uploaded:</p>
     <div class="articles" id="articlesList">
-      <a href="#" onclick="return false;">redJSR</a>
+      <a href="redjsrarticle.html">redJSR</a>
       <a href="#" onclick="return false;">TIA0J</a>
     </div>
   </div>
@@ -172,6 +172,11 @@
         var match = !q || links[i].textContent.toLowerCase().indexOf(q) !== -1;
         links[i].classList.toggle("hidden", !match);
       }
+    }
+    var params = new URLSearchParams(window.location.search);
+    if (params.has("q")) {
+      input.value = params.get("q");
+      filter();
     }
     input.addEventListener("input", filter);
     form.addEventListener("submit", function (e) { e.preventDefault(); filter(); });
