@@ -100,6 +100,22 @@
     text-underline-offset: 0.08em;
   }
   .main a:hover { filter: brightness(0.85); }
+  .main::after { content: ""; display: table; clear: both; }
+  .logo-box {
+    float: right;
+    width: 14vw;
+    margin: 0.25vw 0 1vw 1.4vw;
+    text-align: center;
+  }
+  .logo-box img {
+    display: block;
+    width: 100%; height: auto;
+  }
+  .logo-box figcaption {
+    margin-top: 0.4vw;
+    font-size: 0.95vw; line-height: 1.3;
+    color: #000;
+  }
 
   /* ---- Footer ---- */
   .footer { flex: none; padding: 0 0.5vw 0.36vw 0.35vw; }
@@ -138,6 +154,10 @@
 
   <div class="main">
     <h1>redJSR</h1>
+    <figure class="logo-box">
+      <img src="redjsrlogo1.png" alt="redJSR logo">
+      <figcaption>Logo used since December 2026</figcaption>
+    </figure>
     <p>The redJSR Character System (commonly known as just redJSR, formerly Stupid Strawberries Inc.) is an animation and comic publishing company founded by Jermonie Bailey in 2022-2023. It is known for the Flash-animated cartoon series, <a href="tiaojarticle.html">The Incredible Adventures of Jstar</a>, the character system also works on other projects like Pop and Sodi and Wabbit The Bunny. These cartoons are animated using the vector-based animation program, Adobe Animate (formerly Adobe Flash, see more info in <a href="https://en.wikipedia.org/wiki/Adobe_Animate" target="_blank" rel="noopener">Wikipedia</a>). The character system's first ever project was Jermonie and Friends in School, a spin-off of another project called "Jermonie and Friends", both episodes and videos are now lost media because the creator deleted the videos on their YouTube channel. They also have two brands called <a href="https://dorkinator19.github.io/toonjsr/">toonJSR</a> (a channel that airs redJSR cartoons 24/7), and libraryJSR (a library home to the redJSR wiki and comics).</p>
   </div>
 
