@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiny Net Type - libraryJSR.com</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #111; }
+  body { color: #000; font-family: Arial, Helvetica, sans-serif; }
+  a, a:visited { color: #5dff00; }
+  a:hover { filter: brightness(0.85); }
+  img { border: 0; }
+  .page { width: 50vw; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #fff; font-size: 1.25vw; line-height: 1.3; }
+  .head { flex: none; position: relative; z-index: 0; display: flex; align-items: flex-end; font-size: 0; line-height: 0; }
+  .head .headtop { position: absolute; z-index: -1; left: 28.9340%; top: 0; width: 71.0660%; height: auto; }
+  .head img { display: block; height: auto; flex: none; }
+  .head a { display: block; flex: none; line-height: 0; }
+  .head a:active img { filter: brightness(0.7); }
+  .subbar { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 0.35vw; padding: 0.35vw 0.47vw 0 0; }
+  .search { display: flex; align-items: center; gap: 0.35vw; margin: 0; }
+  .search input { box-sizing: border-box; width: 8.15vw; height: 2.38vw; padding: 0 0.3vw; border: 0; border-radius: 0; outline: none; background: linear-gradient(to bottom, #f6f6f6, #dbdbdb); color: #333; font-family: Arial, Helvetica, sans-serif; font-size: 1.85vw; line-height: 1; -webkit-appearance: none; appearance: none; }
+  .search input::placeholder { color: #b9b9b9; opacity: 1; }
+  .search button { display: flex; align-items: center; justify-content: center; padding: 0; margin: 0 0.7vw 0 0; border: 0; background: none; cursor: pointer; width: 2.3vw; height: 2.3vw; flex: none; }
+  .search button svg { display: block; width: 100%; height: 100%; }
+  .back { font-size: 1.54vw; line-height: 1; white-space: nowrap; }
+  .back a { text-decoration-thickness: 0.09em; text-underline-offset: 0.1em; }
+  .main { flex: 1 0 auto; padding: 1.55vw 2.2vw 2vw 0.95vw; font-family: "Menlo", "DejaVu Sans Mono", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace; }
+  .main h1 { margin: 0 0 0.9vw; font-size: 2.8vw; line-height: 1.08; }
+  .main h2 { margin: 1.6vw 0 0.7vw; font-size: 1.8vw; }
+  .main p { margin: 0 0 1.2vw; font-size: 1.28vw; line-height: 1.48; }
+  .main ul { margin: 0 0 1.2vw; padding-left: 2.2vw; font-size: 1.28vw; line-height: 1.6; }
+  .main a { text-decoration-thickness: 0.08em; text-underline-offset: 0.08em; }
+  .disclaimer { margin: 0 0 1.2vw; padding: 0.55vw 0.75vw; border: 1px solid #000; border-left: 0.35vw solid #5dff00; background: #f8f8f8; font-size: 0.98vw; line-height: 1.4; }
+  .infobox { float: right; clear: right; width: 17.5vw; margin: 0.25vw 0 1.2vw 1.4vw; border: 1px solid #000; background: #fff; font-size: 0.9vw; line-height: 1.35; box-sizing: border-box; overflow-wrap: anywhere; }
+  .infobox-title { background: #5dff00; color: #000; font-weight: bold; text-align: center; padding: 0.4vw 0.5vw; font-size: 1.1vw; border-bottom: 1px solid #000; }
+  .infobox-image { margin: 0; padding: 0.6vw; text-align: center; border-bottom: 1px solid #000; }
+  .infobox-image img { display: block; width: 100%; height: auto; }
+  .infobox table { width: 100%; border-collapse: collapse; }
+  .infobox th, .infobox td { padding: 0.35vw 0.45vw; vertical-align: top; border-top: 1px solid #ddd; text-align: left; }
+  .infobox tr:first-child th, .infobox tr:first-child td { border-top: 0; }
+  .infobox th { width: 42%; font-weight: bold; }
+  .footer { flex: none; padding: 0 0.5vw 0.36vw 0.35vw; }
+  .copy { font-size: 1.72vw; line-height: 1.16; color: #5dff00; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="head">
+    <img class="headtop" src="headertop.png" alt="">
+    <img src="headerlogo.png" alt="libraryJSR" style="width:28.9340%">
+    <a href="index.html" style="width:13.9312%"><img src="librarybtn.png" alt="library" style="width:100%"></a>
+    <img src="comicsbtn.png" alt="comics" style="width:16.8641%">
+    <a href="index.html" style="width:9.5883%"><img src="wikibtn.png" alt="wiki" style="width:100%"></a>
+    <img src="articlesbtn.png" alt="articles" style="width:16.2437%">
+    <a href="https://dorkinator19.github.io/redjsr/index.html" style="width:14.4388%"><img src="redjsrbtn.png" alt="redjsr" style="width:100%"></a>
+  </div>
+
+  <div class="subbar">
+    <form class="search" action="index.html" method="get" role="search" autocomplete="off">
+      <input type="text" name="q" placeholder="Search" aria-label="Search">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="14.5" cy="14.5" r="9.5" fill="none" stroke="#5dff00" stroke-width="5.2"/>
+          <line x1="21.5" y1="21.5" x2="31.5" y2="31.5" stroke="#5dff00" stroke-width="5.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+    <div class="back"><a href="https://dorkinator19.github.io/redjsr/index.html">Go back to redJSR&gt;</a></div>
+  </div>
+
+  <div class="main">
+    <div class="disclaimer"><strong>Disclaimer:</strong> This article is a parody of the <a href="https://en.wikipedia.org/wiki/SWF">Small Web Format</a> article from Wikipedia.</div>
+
+    <h1>Tiny Net Type</h1>
+
+    <aside class="infobox" aria-label="Tiny Net Type format information">
+      <div class="infobox-title">Tiny Net Type</div>
+      <figure class="infobox-image">
+        <img src="sftnticon.png" alt="Tiny Net Type icon">
+      </figure>
+      <table>
+        <tr>
+          <th>Filename extension</th>
+          <td>.tnt</td>
+        </tr>
+        <tr>
+          <th>Internet media type</th>
+          <td>application/vnd.greenbox.speedframe.movie</td>
+        </tr>
+        <tr>
+          <th>Developed by</th>
+          <td><a href="vectrovideo.html">Vectrovideo</a>, later taken over by <a href="greenboxsystems.html">Greenbox Systems</a></td>
+        </tr>
+        <tr>
+          <th>Type of format</th>
+          <td>Vector graphics animation</td>
+        </tr>
+        <tr>
+          <th>Container for</th>
+          <td><a href="greenboxspeedframe.html">Greenbox Speedframe</a> (formerly <a href="vectrovideospeedframe.html">Vectrovideo Speedframe</a>)</td>
+        </tr>
+      </table>
+    </aside>
+
+    <p>The Tiny Net Type (.tnt) is a <a href="greenboxspeedframe.html">Greenbox Speedframe</a> (specifically <a href="speedframeplayer.html">Speedframe Player</a>) file format that is used for multimedia, vector graphics and <a href="motioncommand.html">MotionCommand</a>. Originating with <a href="vectrovideo.html">Vectrovideo</a>, and then coming under the control of <a href="greenboxsystems.html">Greenbox</a>, TNT files can contain animations or applets of varying degrees of interactivity and function. They may also occur in programs, commonly browser games, using <a href="motioncommand.html">MotionCommand</a>. Programmers can generate TNT files from within several <a href="greenboxsystems.html">Greenbox</a> products, including <a href="greenboxspeedframe.html">Greenbox Speedframe</a>, <a href="speedframebuilder.html">Speedframe Builder</a> (an IDE), and <a href="postillusion.html">Post Illusion</a>. Although <a href="greenboxauthor.html">Greenbox Author</a> (Formerly Inkscape) can generate TNT format files through its "export" function, it cannot open or edit them.</p>
+
+    <h2>History</h2>
+    <p>The small company <a href="vectrovideo.html">Vectrovideo</a> originally defined the file format with one primary objective: to create small files for displaying entertaining animations. The idea involved a format which player software could run on any system and which would work with slower network connections. <a href="vectrovideo.html">Vectrovideo</a> released <a href="vectrovideospeedframe.html">Vectrovideo Speedframe</a> in January 2000. In December 2003 <a href="greenboxsystems.html">Greenbox Systems</a> acquired <a href="vectrovideo.html">Vectrovideo</a> and <a href="vectrovideospeedframe.html">Vectrovideo Speedframe</a> became <a href="greenboxspeedframe.html">Greenbox Speedframe</a> 1.0.</p>
+  </div>
+
+  <div class="footer">
+    <div class="copy">&copy; 2023&ndash;<span id="year">2026</span> The redJSR Character System,<br>Inc. All rights reserved.</div>
+  </div>
+
+</div>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
